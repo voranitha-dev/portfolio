@@ -1,84 +1,85 @@
 import styled from '@emotion/styled';
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
-import { CASE_STUDIES, type CaseStudy, type CaseStudyCategory } from '../data/portfolioData';
-import {
-  Card,
-  Chip,
-  Container,
-  Eyebrow,
-  MonoLabel,
-  noTransient,
-  Section,
-  SectionHeader,
-  SectionLead,
-  SegmentedButton,
-  SegmentedGroup,
-  segmentedPill,
-} from '../styles/primitives';
+import { motion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { CASE_STUDIES, type CaseStudy } from '../data/portfolioData';
+import { Card, Chip, Container, Eyebrow, MonoLabel, noTransient, Section, SectionHeader, SectionLead } from '../styles/primitives';
 import { color, font, gradient, mq, radius } from '../styles/theme';
 import { Reveal } from './reveal';
 import { SectionHeading } from './sectionHeading';
 
-const FILTERS: { id: CaseStudyCategory; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'high-traffic', label: 'High-traffic web' },
-  { id: 'ai-data', label: 'AI & data' },
-  { id: 'travel-enterprise', label: 'Travel & enterprise' },
-];
+/*
+ * Case studies: a project picker on top, one full-width story card below.
+ * Every story is rendered in the same grid cell and only the active one is visible,
+ * so the section is always as tall as the longest story and never jumps when switching.
+ */
 
+/* STAR letters stay for recruiters; the plain-English hint says what each block answers. */
 const STAR_STEPS = [
-  { key: 'situation', letter: 'S', label: 'Situation' },
-  { key: 'task', letter: 'T', label: 'Task' },
-  { key: 'actions', letter: 'A', label: 'Action' },
-  { key: 'results', letter: 'R', label: 'Result' },
+  { key: 'situation', letter: 'S', label: 'Situation', hint: 'The Challenge' },
+  { key: 'task', letter: 'T', label: 'Task', hint: 'My Role' },
+  { key: 'actions', letter: 'A', label: 'Action', hint: 'What I Did' },
+  { key: 'results', letter: 'R', label: 'Result', hint: 'The Impact' },
 ] as const;
 
-const Layout = styled.div`
-  display: grid;
-  gap: 24px;
+/* ------------------------------------------------------------------ */
+/* Picker                                                               */
+/* ------------------------------------------------------------------ */
+
+/* Swipeable row on phones, 2 columns on tablets, 3 on desktop. */
+const Picker = styled.div`
+  display: flex;
+  gap: 10px;
+  margin: 0 -20px 18px;
+  padding: 4px 20px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  ${mq.md} {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 18px;
+    padding: 0;
+    overflow: visible;
+  }
 
   ${mq.lg} {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-    gap: 32px;
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 `;
 
-const List = styled.ol`
-  display: grid;
-  gap: 10px;
-`;
-
-const Item = styled.button<{ $active: boolean }>`
+const Pick = styled.button<{ $active: boolean }>`
   position: relative;
-  width: 100%;
+  flex: 0 0 78%;
+  scroll-snap-align: start;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 14px;
-  align-items: center;
-  padding: 16px 16px 16px 14px;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px;
   text-align: left;
   border-radius: ${radius.lg};
   border: 1px solid ${({ $active }) => ($active ? 'transparent' : color.line)};
   background: ${({ $active }) => ($active ? 'transparent' : color.bgElev)};
-  transition: border-color 0.25s ease, transform 0.25s ease;
   isolation: isolate;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
     border-color: ${({ $active }) => ($active ? 'transparent' : color.lineStrong)};
-    transform: translateX(3px);
+    transform: translateY(-2px);
   }
 
-  > svg {
-    color: ${({ $active }) => ($active ? color.accent : color.text3)};
-    transition: transform 0.25s ease;
-    transform: ${({ $active }) => ($active ? 'translateX(3px)' : 'none')};
+  ${mq.md} {
+    flex: none;
   }
 `;
 
-const ItemHighlight = styled(motion.span)`
+const PickHighlight = styled(motion.span)`
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -88,84 +89,106 @@ const ItemHighlight = styled(motion.span)`
   box-shadow: 0 16px 36px -22px ${color.glow};
 `;
 
-const Index = styled.span<{ $active: boolean }>`
+const PickIndex = styled.span<{ $active: boolean }>`
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   font-family: ${font.mono};
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: ${({ $active }) => ($active ? color.onAccent : color.text3)};
   background: ${({ $active }) => ($active ? color.accent : color.bgSoft)};
-  transition: color 0.25s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 `;
 
-const ItemText = styled.span`
+const PickText = styled.span`
   display: grid;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
 
   strong {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
     font-family: ${font.display};
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     line-height: 1.35;
     letter-spacing: -0.01em;
   }
 `;
 
-const Panel = styled(Card)`
-  overflow: hidden;
+/* ------------------------------------------------------------------ */
+/* Story card                                                           */
+/* ------------------------------------------------------------------ */
 
-  ${mq.lg} {
-    position: sticky;
-    top: 92px;
-  }
+const Stage = styled.div`
+  display: grid;
 `;
 
-const PanelHead = styled.div`
+const Story = styled(motion.article, noTransient)<{ $active: boolean }>`
+  grid-area: 1 / 1;
+  visibility: ${({ $active }) => ($active ? 'visible' : 'hidden')};
+  pointer-events: ${({ $active }) => ($active ? 'auto' : 'none')};
+`;
+
+const StoryCard = styled(Card)`
+  height: 100%;
   display: grid;
-  gap: 12px;
-  padding: 24px 24px 20px;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+`;
+
+const Head = styled.header`
+  display: grid;
+  gap: 18px;
+  padding: 22px;
   border-bottom: 1px solid ${color.line};
   background: linear-gradient(160deg, color-mix(in srgb, var(--c-accent) 7%, var(--c-bg-elev)), var(--c-bg-elev) 55%);
 
+  ${mq.lg} {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 28px;
+    padding: 26px 28px;
+  }
+
   h3 {
-    font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem);
+    margin-top: 6px;
+    font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem);
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.025em;
   }
-`;
-
-const Org = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-
-  img {
-    height: 22px;
-    width: auto;
-    max-width: 110px;
-    object-fit: contain;
-    padding: 3px 6px;
-    background: #fff;
-    border-radius: 6px;
-    border: 1px solid ${color.line};
+  p {
+    margin-top: 8px;
+    max-width: 62ch;
+    color: ${color.text2};
   }
 `;
 
+/* Right-aligned on desktop, whether a story has two metrics or three. */
 const Metrics = styled.ul`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 10px;
+  display: flex;
+  gap: 8px;
+
+  ${mq.lg} {
+    justify-content: flex-end;
+  }
 `;
 
-const Metric = styled(motion.li)`
+const Metric = styled.li`
+  flex: 1 1 0;
+  min-width: 0;
   padding: 12px 14px;
+
+  ${mq.lg} {
+    flex: 0 0 136px;
+  }
+
   border-radius: ${radius.md};
   background: ${color.bgElev};
   border: 1px solid ${color.line};
@@ -173,7 +196,7 @@ const Metric = styled(motion.li)`
   strong {
     display: block;
     font-family: ${font.display};
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 800;
     letter-spacing: -0.03em;
     background: ${gradient.brand};
@@ -182,44 +205,49 @@ const Metric = styled(motion.li)`
     color: transparent;
   }
   span {
-    font-size: 12.5px;
+    display: block;
+    font-size: 12px;
+    line-height: 1.35;
     color: ${color.text2};
   }
 `;
 
+/* 2×2 on tablet and up: Situation | Task on top, Action | Result below. */
 const Star = styled.ol`
-  position: relative;
   display: grid;
-  gap: 22px;
-  padding: 24px;
+  gap: 12px;
+  padding: 20px 22px;
+
+  ${mq.md} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  ${mq.lg} {
+    padding: 24px 28px;
+    gap: 14px;
+  }
 `;
 
-const StarLine = styled(motion.span)`
-  position: absolute;
-  left: 43px;
-  top: 44px;
-  bottom: 44px;
-  width: 2px;
-  transform-origin: top;
-  background: linear-gradient(${color.accent}, ${color.violet}, ${color.cyan});
-`;
-
-const StarStep = styled(motion.li, noTransient)<{ $result?: boolean }>`
-  position: relative;
+const Step = styled.li<{ $result?: boolean }>`
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 16px;
+  align-content: start;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: ${radius.md};
+  border: 1px solid
+    ${({ $result }) => ($result ? `color-mix(in srgb, ${color.success} 35%, transparent)` : color.line)};
+  background: ${({ $result }) => ($result ? `color-mix(in srgb, ${color.success} 7%, transparent)` : color.bg)};
 
   p,
   li {
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 14.5px;
+    line-height: 1.6;
     color: ${color.text2};
   }
 
   ul {
     display: grid;
-    gap: 8px;
+    gap: 7px;
   }
 
   ul li {
@@ -240,37 +268,57 @@ const StarStep = styled(motion.li, noTransient)<{ $result?: boolean }>`
   }
 `;
 
+const StepHead = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+`;
+
 const Letter = styled.span<{ $result?: boolean }>`
-  position: relative;
-  z-index: 1;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
   font-family: ${font.display};
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 800;
   color: ${({ $result }) => ($result ? '#fff' : color.onAccent)};
   background: ${({ $result }) => ($result ? color.success : color.accent)};
-  box-shadow: 0 10px 22px -12px ${color.glow};
 `;
 
 const StepLabel = styled.p`
-  margin-bottom: 4px !important;
-  font-family: ${font.mono};
-  font-size: 11.5px !important;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: ${color.text3} !important;
+  display: grid;
+  line-height: 1.2 !important;
+
+  span {
+    font-family: ${font.mono};
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: ${color.text3};
+  }
+  strong {
+    font-family: ${font.display};
+    font-size: 15.5px;
+    font-weight: 700;
+    color: ${color.text};
+  }
 `;
 
-const PanelFoot = styled.div`
+const Foot = styled.footer`
   display: grid;
-  gap: 14px;
-  padding: 18px 24px 24px;
+  gap: 12px;
+  padding: 16px 22px 20px;
   border-top: 1px solid ${color.line};
+
+  ${mq.lg} {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 28px;
+  }
 `;
 
 const Stack = styled.div`
@@ -282,7 +330,7 @@ const Stack = styled.div`
 const Links = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 8px 16px;
 
   a {
     display: inline-flex;
@@ -291,6 +339,7 @@ const Links = styled.div`
     font-size: 13.5px;
     font-weight: 600;
     color: ${color.accent};
+    white-space: nowrap;
   }
   a:hover {
     text-decoration: underline;
@@ -298,49 +347,49 @@ const Links = styled.div`
   }
 `;
 
-const Preview = styled.figure`
-  margin: 0 24px;
-  border-radius: ${radius.md};
-  overflow: hidden;
-  border: 1px solid ${color.line};
+/* ------------------------------------------------------------------ */
 
-  img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    object-position: left top;
-    transition: transform 0.8s ease;
-  }
-  &:hover img {
-    transform: scale(1.05);
-  }
-`;
+function StoryBody({ study }: { study: CaseStudy }) {
+  const links = [
+    ...(study.links ?? []),
+    ...(study.previewImage ? [{ label: 'Screenshot', url: study.previewImage }] : []),
+  ];
 
-function StarStory({ study }: { study: CaseStudy }) {
   return (
-    <Star>
-      <StarLine
-        aria-hidden="true"
-        initial={{ scaleY: 0 }}
-        animate={{ scaleY: 1 }}
-        transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
-      />
-      {STAR_STEPS.map((step, i) => {
-        const value = study[step.key];
-        const isResult = step.key === 'results';
-        return (
-          <StarStep
-            key={step.key}
-            $result={isResult}
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.45, delay: 0.12 + i * 0.16 }}
-          >
-            <Letter $result={isResult} aria-hidden="true">
-              {step.letter}
-            </Letter>
-            <div>
-              <StepLabel>{step.label}</StepLabel>
+    <StoryCard>
+      <Head>
+        <div>
+          <MonoLabel>
+            {study.organization} · {study.period} · {study.categoryLabel}
+          </MonoLabel>
+          <h3 id={`case-${study.id}`}>{study.title}</h3>
+          <p>{study.oneLiner}</p>
+        </div>
+        <Metrics>
+          {study.metrics.map((m) => (
+            <Metric key={m.label}>
+              <strong>{m.value}</strong>
+              <span>{m.label}</span>
+            </Metric>
+          ))}
+        </Metrics>
+      </Head>
+
+      <Star>
+        {STAR_STEPS.map((step) => {
+          const value = study[step.key];
+          const isResult = step.key === 'results';
+          return (
+            <Step key={step.key} $result={isResult}>
+              <StepHead>
+                <Letter $result={isResult} aria-hidden="true">
+                  {step.letter}
+                </Letter>
+                <StepLabel>
+                  <span>{step.label}</span>
+                  <strong>{step.hint}</strong>
+                </StepLabel>
+              </StepHead>
               {Array.isArray(value) ? (
                 <ul>
                   {value.map((line) => (
@@ -350,136 +399,93 @@ function StarStory({ study }: { study: CaseStudy }) {
               ) : (
                 <p>{value}</p>
               )}
-            </div>
-          </StarStep>
-        );
-      })}
-    </Star>
+            </Step>
+          );
+        })}
+      </Star>
+
+      <Foot>
+        <Stack aria-label="Tech stack">
+          {study.stack.map((s) => (
+            <Chip key={s}>{s}</Chip>
+          ))}
+        </Stack>
+        {links.length > 0 && (
+          <Links>
+            {links.map((link) => (
+              <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.label} <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            ))}
+          </Links>
+        )}
+      </Foot>
+    </StoryCard>
   );
 }
 
 export function CaseStudiesSection() {
-  const [filter, setFilter] = useState<CaseStudyCategory>('all');
   const [activeId, setActiveId] = useState(CASE_STUDIES[0].id);
-  const panelRef = useRef<HTMLDivElement | null>(null);
-
-  const visible = useMemo(
-    () => (filter === 'all' ? CASE_STUDIES : CASE_STUDIES.filter((c) => c.category === filter)),
-    [filter]
-  );
-  const active = visible.find((c) => c.id === activeId) ?? visible[0];
-
-  const select = (id: string) => {
-    setActiveId(id);
-    if (window.matchMedia('(max-width: 1023px)').matches) {
-      panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
 
   return (
     <Section id="case-studies" aria-labelledby="caseTitle" $tone="elevated">
       <Container>
         <Reveal>
           <SectionHeader>
-            <Eyebrow>03 · Case studies in STAR format</Eyebrow>
-            <SectionHeading id="caseTitle" text="What the problem was, what I did," highlight="and what changed" />
+            <Eyebrow>03 · Case Studies</Eyebrow>
+            <SectionHeading id="caseTitle" text="Hard problems, shipped at scale," highlight="with results to show" />
             <SectionLead>
-              Each project reads as Situation → Task → Action → Result, so you can get the whole story in under a
-              minute.
+              Pick a project to see the challenge, my role, what I did, and the impact, laid out in the STAR format
+              so each story takes under a minute to read.
             </SectionLead>
           </SectionHeader>
         </Reveal>
 
-        <div style={{ marginBottom: 22 }}>
-          <SegmentedGroup role="tablist" aria-label="Filter case studies">
-            {FILTERS.map((f) => (
-              <SegmentedButton key={f.id} role="tab" aria-selected={filter === f.id} $active={filter === f.id} onClick={() => setFilter(f.id)}>
-                {filter === f.id && <motion.span layoutId="casePill" css={segmentedPill} />}
-                {f.label}
-              </SegmentedButton>
-            ))}
-          </SegmentedGroup>
-        </div>
-
-        <Layout>
-          <List>
-            {visible.map((study, i) => {
-              const isActive = study.id === active.id;
-              return (
-                <motion.li key={study.id} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
-                  <Item type="button" $active={isActive} onClick={() => select(study.id)} aria-pressed={isActive} aria-controls="caseStudyPanel">
-                    {isActive && <ItemHighlight layoutId="caseHighlight" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
-                    <Index $active={isActive}>{String(i + 1).padStart(2, '0')}</Index>
-                    <ItemText>
-                      <MonoLabel>
-                        {study.categoryLabel} · {study.period}
-                      </MonoLabel>
-                      <strong>{study.title}</strong>
-                    </ItemText>
-                    <ChevronRight size={18} aria-hidden="true" />
-                  </Item>
-                </motion.li>
-              );
-            })}
-          </List>
-
-          <Panel ref={panelRef} id="caseStudyPanel" data-anchor>
-            <AnimatePresence mode="wait">
-              <motion.article
-                key={active.id}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                aria-labelledby={`case-${active.id}`}
+        <Picker role="tablist" aria-label="Case studies">
+          {CASE_STUDIES.map((study, i) => {
+            const isActive = study.id === activeId;
+            return (
+              <Pick
+                key={study.id}
+                type="button"
+                role="tab"
+                id={`case-tab-${study.id}`}
+                aria-selected={isActive}
+                aria-controls={`case-panel-${study.id}`}
+                $active={isActive}
+                onClick={() => setActiveId(study.id)}
               >
-                <PanelHead>
-                  <Org>
-                    {active.logo && <img src={active.logo} alt={active.organization} height="22" />}
-                    <MonoLabel>
-                      {active.organization} · {active.period}
-                    </MonoLabel>
-                  </Org>
-                  <h3 id={`case-${active.id}`}>{active.title}</h3>
-                  <p style={{ color: 'var(--c-text-2)' }}>{active.oneLiner}</p>
-                  <Metrics>
-                    {active.metrics.map((m, i) => (
-                      <Metric key={m.label} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 + i * 0.08 }}>
-                        <strong>{m.value}</strong>
-                        <span>{m.label}</span>
-                      </Metric>
-                    ))}
-                  </Metrics>
-                </PanelHead>
+                {isActive && <PickHighlight layoutId="casePick" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
+                <PickIndex $active={isActive}>{String(i + 1).padStart(2, '0')}</PickIndex>
+                <PickText>
+                  <MonoLabel>{study.categoryLabel}</MonoLabel>
+                  <strong>{study.title}</strong>
+                </PickText>
+              </Pick>
+            );
+          })}
+        </Picker>
 
-                <StarStory study={active} />
-
-                {active.previewImage && (
-                  <Preview>
-                    <img src={active.previewImage} alt={`${active.title}: screenshot`} loading="lazy" width="1600" height="750" />
-                  </Preview>
-                )}
-
-                <PanelFoot>
-                  <Stack aria-label="Tech stack">
-                    {active.stack.map((s) => (
-                      <Chip key={s}>{s}</Chip>
-                    ))}
-                  </Stack>
-                  {active.links && (
-                    <Links>
-                      {active.links.map((link) => (
-                        <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
-                          {link.label} <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                      ))}
-                    </Links>
-                  )}
-                </PanelFoot>
-              </motion.article>
-            </AnimatePresence>
-          </Panel>
-        </Layout>
+        <Stage>
+          {CASE_STUDIES.map((study) => {
+            const isActive = study.id === activeId;
+            return (
+              <Story
+                key={study.id}
+                id={`case-panel-${study.id}`}
+                role="tabpanel"
+                aria-labelledby={`case-tab-${study.id}`}
+                aria-hidden={!isActive}
+                $active={isActive}
+                initial={false}
+                animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 8 }}
+                transition={{ duration: isActive ? 0.3 : 0 }}
+              >
+                <StoryBody study={study} />
+              </Story>
+            );
+          })}
+        </Stage>
       </Container>
     </Section>
   );

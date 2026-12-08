@@ -132,9 +132,9 @@ export function ElectionTimeline() {
     <div>
       <Head>
         <h3>
-          <Vote size={22} aria-hidden="true" /> Election microsites
+          <Vote size={22} aria-hidden="true" /> Election Microsites
         </h3>
-        <MonoLabel>Real-time results on election nights</MonoLabel>
+        <MonoLabel>Real-Time National Election Results</MonoLabel>
       </Head>
 
       <Track ref={ref}>
@@ -166,11 +166,11 @@ export function ElectionTimeline() {
               <p style={{ fontSize: 14, color: 'var(--c-text-2)' }}>{site.description}</p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 <Chip>{site.scope}</Chip>
-                <Chip>Real-time results</Chip>
+                <Chip>Real-Time Results</Chip>
               </div>
               {site.url && (
                 <Visit href={site.url} target="_blank" rel="noopener noreferrer">
-                  View microsite <ArrowUpRight size={14} aria-hidden="true" />
+                  View Microsite <ArrowUpRight size={14} aria-hidden="true" />
                 </Visit>
               )}
             </ElectionCard>

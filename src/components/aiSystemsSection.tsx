@@ -498,11 +498,11 @@ export function AiSystemsSection() {
       <Container>
         <Reveal>
           <SectionHeader>
-            <Eyebrow>02 · AI & data systems in production</Eyebrow>
+            <Eyebrow>02 · AI & Data Systems in Production</Eyebrow>
             <SectionHeading id="aiTitle" text="Two pipelines I designed and run," highlight="traced step by step" />
             <SectionLead>
-              Press <b>Run trace</b> to watch a request move through each stage, or click any node to see what goes in
-              and what comes out.
+              Click <b>Run Trace</b> to watch a request flow stage by stage, or select any node to view its inputs and
+              outputs.
             </SectionLead>
           </SectionHeader>
         </Reveal>
@@ -518,7 +518,7 @@ export function AiSystemsSection() {
           </SegmentedGroup>
           <Button type="button" $variant="secondary" onClick={() => runTrace()} disabled={tracing} style={{ minHeight: 40 }}>
             {tracing ? <RotateCcw /> : <Play />}
-            {tracing ? 'Tracing…' : 'Run trace'}
+            {tracing ? 'Tracing…' : 'Run Trace'}
           </Button>
         </Toolbar>
 
@@ -619,7 +619,7 @@ export function AiSystemsSection() {
 
           <Detail aria-live="polite">
             <DetailTitle>
-              <MonoLabel>Selected · stage {selected.stage + 1}</MonoLabel>
+              <MonoLabel>Selected · Stage {selected.stage + 1}</MonoLabel>
               <h3>{selected.title}</h3>
               <p style={{ fontSize: 13.5, color: 'var(--c-text-2)' }}>{selected.subtitle}</p>
             </DetailTitle>
@@ -644,18 +644,18 @@ export function AiSystemsSection() {
             <motion.div key="mb-proof" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
               <ProofGrid>
                 <ProofCard>
-                  <MonoLabel>Cost telemetry</MonoLabel>
+                  <MonoLabel>Cost Telemetry</MonoLabel>
                   <strong>≈ $0.0005 / draft</strong>
                   <p>Token estimates for Thai (2.5 chars/token) and English (4 chars/token), priced per run for Gemini 2.5 Flash.</p>
                 </ProofCard>
                 <ProofCard>
-                  <MonoLabel>SEO structure</MonoLabel>
-                  <strong>Enforced every run</strong>
+                  <MonoLabel>SEO Structure</MonoLabel>
+                  <strong>Enforced Every Run</strong>
                   <p>50–70 character title, direct hook, key-point list, 3 HTML sections and 5–10 keywords.</p>
                 </ProofCard>
                 <ProofCard>
-                  <MonoLabel>Safe delivery</MonoLabel>
-                  <strong>Draft, never auto-publish</strong>
+                  <MonoLabel>Safe Delivery</MonoLabel>
+                  <strong>Draft, Never Auto-Publish</strong>
                   <p>Auto-repairs LLM JSON, routes to the right brand CMS, writes an audit log and releases the Redis lock.</p>
                 </ProofCard>
               </ProofGrid>
@@ -665,15 +665,15 @@ export function AiSystemsSection() {
               <PersonalGrid>
                 <Card style={{ padding: 20 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, marginBottom: 12, flexWrap: 'wrap' }}>
-                    <strong style={{ fontFamily: font.display }}>Reader behavior per nid (sample)</strong>
+                    <strong style={{ fontFamily: font.display }}>Reader Behavior per nid (Sample)</strong>
                     <MonoLabel>BigQuery → Power BI</MonoLabel>
                   </div>
                   <Table>
                     <thead>
                       <tr>
                         <th>Category</th>
-                        <th>Page path</th>
-                        <th>Eng. time</th>
+                        <th>Page Path</th>
+                        <th>Eng. Time</th>
                         <th style={{ width: '32%' }}>Affinity</th>
                       </tr>
                     </thead>
@@ -712,7 +712,7 @@ export function AiSystemsSection() {
                       loading="lazy"
                     />
                     <span>
-                      <Maximize2 size={13} aria-hidden="true" /> View Power BI report
+                      <Maximize2 size={13} aria-hidden="true" /> View Power BI Report
                     </span>
                   </ProofThumb>
                 </Card>

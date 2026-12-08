@@ -1,11 +1,11 @@
 import styled from '@emotion/styled';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { FileDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 import { useActiveSection } from '../hooks/useActiveSection';
 import type { ThemeMode } from '../hooks/useTheme';
-import { ButtonLink, Container, IconButton } from '../styles/primitives';
+import { Container, IconButton } from '../styles/primitives';
 import { color, ease, font, gradient, mq, radius } from '../styles/theme';
 
 export const NAV_ITEMS = [
@@ -109,12 +109,6 @@ const Actions = styled.div`
   gap: 8px;
 `;
 
-const ResumeButton = styled(ButtonLink)`
-  min-height: 40px;
-  padding: 0 14px;
-  font-size: 13.5px;
-`;
-
 const MenuButton = styled(IconButton)`
   ${mq.lg} {
     display: none;
@@ -213,10 +207,6 @@ export function SiteHeader({ theme, onToggleTheme }: SiteHeaderProps) {
               </motion.span>
             </AnimatePresence>
           </IconButton>
-          <ResumeButton href={PROFILE.resumePdfUrl} download={PROFILE.resumeFileName} $variant="primary">
-            <FileDown aria-hidden="true" />
-            <span>Resume</span>
-          </ResumeButton>
           <MenuButton
             type="button"
             onClick={() => setMenuOpen((open) => !open)}

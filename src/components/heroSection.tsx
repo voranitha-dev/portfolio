@@ -1,6 +1,7 @@
 import styled from '@emotion/styled';
 import { motion, useInView } from 'motion/react';
-import { ArrowDown, FileDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, FileDown, Github, Mail } from 'lucide-react';
+import { LinkedinIcon } from './linkedinIcon';
 import { useRef } from 'react';
 import { HERO_STATS, PROFILE } from '../data/portfolioData';
 import { LATEST_MONTH, MONTHLY_NETWORK } from '../data/truehits';
@@ -109,15 +110,6 @@ const NameLine = styled.span`
     height: 18px;
     width: auto;
   }
-`;
-
-const NationBadge = styled.span`
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 9px;
-  border-radius: 8px;
-  background: #fff;
-  border: 1px solid ${color.line};
 `;
 
 /* Readability first: generous size, 1.1 leading, solid contrast, max ~16 words. */
@@ -306,20 +298,18 @@ export function HeroSection() {
 
           <Heading id="heroTitle" {...fadeUp(0.08)}>
             <NameLine>
-              {PROFILE.name} · {PROFILE.roleTitle} at
-              <NationBadge>
-                <img src={assetUrl('/assets/logos/companies/nationGroup.svg')} alt="Nation Group" width="88" height="18" />
-              </NationBadge>
+              {PROFILE.name} · {PROFILE.roleTitle} at Nation Group
             </NameLine>
             <Headline>
-              I build news platforms read by millions, <GradientText>and the AI behind them.</GradientText>
+              Architecting high-traffic news websites <GradientText>at scale.</GradientText>
             </Headline>
           </Heading>
 
           <Lead {...fadeUp(0.16)}>
-            <strong>8+ years</strong> as a frontend & full-stack engineer. At Nation Group I was promoted to Lead
-            within a year and now run frontend for <strong>10+ high-traffic news sites</strong>, real-time awards
-            voting, and LLM workflows used by newsroom editors.
+            Lead Frontend & Full-Stack Engineer (<strong>8+ yrs</strong>). Promoted to Lead within a year at Nation
+            Group, where I own frontend architecture, Technical SEO, and Core Web Vitals for{' '}
+            <strong>10+ high-traffic news sites</strong> and real-time voting platforms, alongside project scoping and
+            delivery management.
           </Lead>
 
           <Ctas {...fadeUp(0.24)}>
@@ -332,7 +322,7 @@ export function HeroSection() {
               GitHub
             </ButtonLink>
             <ButtonLink href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" $variant="secondary">
-              <Linkedin aria-hidden="true" />
+              <LinkedinIcon />
               LinkedIn
             </ButtonLink>
             <ButtonLink href={`mailto:${PROFILE.email}`} $variant="ghost" aria-label={`Email ${PROFILE.email}`}>
@@ -347,7 +337,7 @@ export function HeroSection() {
             ))}
             <CountStat
               value={MONTHLY_NETWORK.pageviews}
-              label="Pageviews / month on my sites"
+              label="Pageviews / Month on My Sites"
               detail={`Truehits, ${LATEST_MONTH?.shortLabel ?? ''}`}
               start={statsInView}
               compact
@@ -361,10 +351,10 @@ export function HeroSection() {
           transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
           <FloatingChip $top="-20px" $left="-28px" $delay={0} aria-hidden="true">
-            <img src={assetUrl('/assets/logos/tech/nextJs.svg')} alt="" /> Next.js at scale
+            <img src={assetUrl('/assets/logos/tech/nextJs.svg')} alt="" /> Next.js at Scale
           </FloatingChip>
           <FloatingChip $top="calc(100% - 14px)" $left="34%" $delay={-3.1} aria-hidden="true">
-            Real-time voting
+            Real-Time Voting
           </FloatingChip>
           <NetworkPulseCard />
         </Visual>

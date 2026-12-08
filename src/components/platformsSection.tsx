@@ -2,8 +2,7 @@ import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { ArrowUpRight, CalendarClock, Trophy } from 'lucide-react';
 import { AWARDS_PLATFORMS, NATION_TENURE } from '../data/portfolioData';
-import { NETWORK_DAILY } from '../data/truehits';
-import { formatIsoDate } from '../utils/format';
+import { TRUEHITS } from '../data/truehits';
 import {
   Card,
   Chip,
@@ -55,7 +54,9 @@ const AwardsGrid = styled.div`
 `;
 
 const AwardCard = styled(Card)<{ $accent: string }>`
+  height: 100%;
   display: grid;
+  grid-template-rows: auto auto 1fr auto;
   gap: 14px;
   padding: 22px;
   overflow: hidden;
@@ -98,6 +99,7 @@ const Equalizer = styled.span<{ $accent: string; $live: boolean }>`
 `;
 
 const AwardLink = styled.a`
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -105,31 +107,6 @@ const AwardLink = styled.a`
   font-size: 12.5px;
   font-weight: 600;
   color: ${color.accent};
-`;
-
-const SeasonNote = styled.div`
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px;
-  font-size: 13px;
-  line-height: 1.5;
-  border-radius: ${radius.md};
-  color: ${color.text2};
-  background: color-mix(in srgb, ${color.warning} 9%, transparent);
-  border: 1px dashed color-mix(in srgb, ${color.warning} 45%, transparent);
-
-  svg {
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: ${color.warning};
-  }
-
-  span {
-    font-family: ${font.mono};
-    font-size: 12px;
-    color: ${color.text3};
-  }
 `;
 
 const ChartHead = styled.div`
@@ -153,12 +130,11 @@ export function PlatformsSection() {
       <Container>
         <Reveal>
           <SectionHeader>
-            <Eyebrow>01 · Current work at Nation Group · {NATION_TENURE}</Eyebrow>
-            <SectionHeading id="platformsTitle" text="Nation Group: 11 news brands," highlight="one frontend team" />
+            <Eyebrow>01 · Current Work at Nation Group · {NATION_TENURE}</Eyebrow>
+            <SectionHeading id="platformsTitle" text="Leading frontend across" highlight="11 Nation Group news brands" />
             <SectionLead>
-              Every tile is a live production site I lead frontend for, and every number is live.
-              Traffic comes straight from Truehits, Thailand’s public web ranking (latest daily ranking:{' '}
-              {formatIsoDate(NETWORK_DAILY.date)}).
+              Overseeing frontend architecture, Technical SEO, and Core Web Vitals across live production sites—backed
+              by real-time traffic rankings from Truehits.
             </SectionLead>
           </SectionHeader>
         </Reveal>
@@ -170,23 +146,23 @@ export function PlatformsSection() {
         <Reveal>
           <AwardsHead>
             <h3>
-              <Trophy size={22} color="var(--c-warning)" aria-hidden="true" /> Real-time award voting
+              <Trophy size={22} color="var(--c-warning)" aria-hidden="true" /> Real-Time Award Voting
             </h3>
-            <MonoLabel>Millions of users per voting period</MonoLabel>
+            <MonoLabel>Millions of Users per Voting Period</MonoLabel>
           </AwardsHead>
         </Reveal>
         <AwardsGrid>
           {AWARDS_PLATFORMS.map((award, i) => (
-            <Reveal key={award.id} delay={i * 0.08}>
+            <Reveal key={award.id} delay={i * 0.08} style={{ height: '100%' }}>
               <AwardCard $accent={award.themeColor} $interactive>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   {award.alwaysOnline ? (
                     <Chip $tone="success">
-                      <LiveDot /> Online all year
+                      <LiveDot /> Online All Year
                     </Chip>
                   ) : (
                     <Chip $tone="warning">
-                      <CalendarClock aria-hidden="true" /> Voting period only
+                      <CalendarClock aria-hidden="true" /> Voting Period Only
                     </Chip>
                   )}
                   <Equalizer $accent={award.themeColor} $live={award.alwaysOnline} aria-hidden="true">
@@ -198,20 +174,9 @@ export function PlatformsSection() {
                   <MonoLabel>{award.yearsActive}</MonoLabel>
                 </div>
                 <p style={{ fontSize: 14, color: 'var(--c-text-2)' }}>{award.description}</p>
-                {award.alwaysOnline ? (
-                  <AwardLink href={award.url} target="_blank" rel="noopener noreferrer">
-                    {award.domain} <ArrowUpRight size={14} aria-hidden="true" />
-                  </AwardLink>
-                ) : (
-                  <SeasonNote>
-                    <CalendarClock size={16} aria-hidden="true" />
-                    <div>
-                      Opens when the annual voting period starts.
-                      <br />
-                      <span>{award.domain}</span>
-                    </div>
-                  </SeasonNote>
-                )}
+                <AwardLink href={award.url} target="_blank" rel="noopener noreferrer">
+                  {award.domain} <ArrowUpRight size={14} aria-hidden="true" />
+                </AwardLink>
               </AwardCard>
             </Reveal>
           ))}
@@ -223,10 +188,10 @@ export function PlatformsSection() {
 
         <Reveal>
           <ChartHead>
-            <h3>Traffic across the network, month by month</h3>
+            <h3>Network Traffic &amp; Truehits Rankings</h3>
             <p>
-              Switch metrics, pick a month, or press <b>Play months</b> to watch the ranking shift. The trend view
-              compares the five largest sites.
+              Switch metrics, select a month, or hit <b>Play Months</b> to watch rankings shift—or toggle{' '}
+              <b>{TRUEHITS.monthly.length}-Month Trend</b> to compare the top 5 sites.
             </p>
           </ChartHead>
           <TruehitsTrafficChart />

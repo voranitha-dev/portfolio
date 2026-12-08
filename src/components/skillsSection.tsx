@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { AnimatePresence, motion, useInView } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { Check } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { SKILL_GROUPS } from '../data/portfolioData';
@@ -28,22 +28,36 @@ const point = (index: number, total: number, value: number) => {
   };
 };
 
+/*
+ * Tabs span the full width above; below them the radar card and the detail card
+ * share one row, so on desktop both boxes start and end at the same height.
+ */
 const Layout = styled.div`
   display: grid;
   gap: 20px;
 
   ${mq.lg} {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 28px;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 24px;
     align-items: stretch;
   }
 `;
 
-const RadarCard = styled(Card)`
+const RadarCol = styled.div`
   display: grid;
-  place-items: center;
+
+  > div {
+    display: grid;
+  }
+`;
+
+const RadarCard = styled(Card)`
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
   gap: 8px;
-  padding: 20px;
+  padding: 20px 16px;
   background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c-accent) 9%, var(--c-bg-elev)), var(--c-bg-elev) 70%);
 
   svg {
@@ -66,6 +80,7 @@ const AxisLabel = styled.button<{ $active: boolean }>`
   transition: all 0.2s ease;
 `;
 
+/* Full-width row above both cards; fits on one line on desktop, wraps on phones. */
 const Tabs = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -76,6 +91,7 @@ const Tabs = styled.div`
 const Tab = styled.button<{ $active: boolean }>`
   padding: 8px 14px;
   font-size: 13.5px;
+  white-space: nowrap;
   font-weight: 700;
   border-radius: ${radius.pill};
   color: ${({ $active }) => ($active ? color.onAccent : color.text2)};
@@ -89,9 +105,10 @@ const Tab = styled.button<{ $active: boolean }>`
 `;
 
 const Detail = styled(Card)`
-  padding: 24px;
+  height: 100%;
+  padding: 22px;
   display: grid;
-  gap: 18px;
+  gap: 16px;
   align-content: start;
 
   h3 {
@@ -137,15 +154,16 @@ const Capabilities = styled.ul`
 
 const LogoGrid = styled.ul`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
 `;
 
 const LogoItem = styled(motion.li)`
   display: grid;
   justify-items: center;
   gap: 8px;
-  padding: 14px 8px 12px;
+  align-content: start;
+  padding: 12px 6px 10px;
   text-align: center;
   border-radius: ${radius.md};
   background: ${color.bgSoft};
@@ -186,7 +204,6 @@ export function SkillsSection() {
   const [activeId, setActiveId] = useState(SKILL_GROUPS[0].id);
   const radarRef = useRef<HTMLDivElement | null>(null);
   const inView = useInView(radarRef, { once: true, amount: 0.4 });
-  const active = SKILL_GROUPS.find((g) => g.id === activeId)!;
   const total = SKILL_GROUPS.length;
 
   const polygon = SKILL_GROUPS.map((g, i) => point(i, total, g.focus / 100))
@@ -201,14 +218,31 @@ export function SkillsSection() {
             <Eyebrow>05 · Skills</Eyebrow>
             <SectionHeading id="skillsTitle" text="The stack," highlight="grouped the way I use it" />
             <SectionLead>
-              The radar shows where my day-to-day time goes right now. Pick an area to see what I build with it.
+              A snapshot of my core engineering focus. Click any node or category below to inspect the tools I use in
+              production.
             </SectionLead>
           </SectionHeader>
         </Reveal>
 
+        <Tabs role="tablist" aria-label="Skill areas">
+          {SKILL_GROUPS.map((g) => (
+            <Tab
+              key={g.id}
+              role="tab"
+              aria-selected={g.id === activeId}
+              aria-controls={`skill-panel-${g.id}`}
+              $active={g.id === activeId}
+              onClick={() => setActiveId(g.id)}
+            >
+              {g.title}
+            </Tab>
+          ))}
+        </Tabs>
+
         <Layout>
-          <Reveal>
-            <RadarCard ref={radarRef}>
+          <RadarCol>
+            <Reveal>
+              <RadarCard ref={radarRef}>
               <svg viewBox={`-40 -10 ${SIZE + 80} ${SIZE + 20}`} role="img" aria-label="Radar chart of current focus by skill area">
                 <defs>
                   <linearGradient id="radarFill" x1="0" y1="0" x2="1" y2="1">
@@ -285,77 +319,79 @@ export function SkillsSection() {
                   );
                 })}
               </svg>
-              <MonoLabel>Share of current day-to-day work (self-assessed)</MonoLabel>
-            </RadarCard>
-          </Reveal>
+              <MonoLabel>Share of Current Day-to-Day Work (Self-Assessed)</MonoLabel>
+              </RadarCard>
+            </Reveal>
+          </RadarCol>
 
-          <div>
-            <Tabs role="tablist" aria-label="Skill areas">
-              {SKILL_GROUPS.map((g) => (
-                <Tab key={g.id} role="tab" aria-selected={g.id === activeId} $active={g.id === activeId} onClick={() => setActiveId(g.id)}>
-                  {g.title}
-                </Tab>
-              ))}
-            </Tabs>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.25 }}
-              >
-                <Detail role="tabpanel">
-                  <div>
-                    <h3>{active.title}</h3>
-                    <p style={{ color: 'var(--c-text-2)' }}>{active.description}</p>
-                  </div>
-                  <FocusBar>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <MonoLabel>Current focus</MonoLabel>
-                      <MonoLabel>{active.focus}%</MonoLabel>
+          {/* Every group is rendered in the same cell; only the active one is visible, so the
+              card is always as tall as the longest group and nothing shifts when switching tabs. */}
+          <div style={{ display: 'grid' }}>
+            {SKILL_GROUPS.map((group) => {
+              const isActive = group.id === activeId;
+              return (
+                <motion.div
+                  key={group.id}
+                  role="tabpanel"
+                  id={`skill-panel-${group.id}`}
+                  aria-hidden={!isActive}
+                  style={{
+                    gridArea: '1 / 1',
+                    display: 'grid',
+                    visibility: isActive ? 'visible' : 'hidden',
+                    pointerEvents: isActive ? 'auto' : 'none',
+                  }}
+                  initial={false}
+                  animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 8 }}
+                  transition={{ duration: isActive ? 0.25 : 0 }}
+                >
+                  <Detail>
+                    <div>
+                      <h3>{group.title}</h3>
+                      <p style={{ color: 'var(--c-text-2)' }}>{group.description}</p>
                     </div>
-                    <Track>
-                      <motion.div
-                        style={{ height: '100%', borderRadius: 99, background: gradient.brand }}
-                        initial={{ width: 0 }}
-                        animate={{ width: `${active.focus}%` }}
-                        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                      />
-                    </Track>
-                  </FocusBar>
-                  <Capabilities>
-                    {active.capabilities.map((c) => (
-                      <li key={c}>
-                        <Check size={16} aria-hidden="true" />
-                        {c}
-                      </li>
-                    ))}
-                  </Capabilities>
-                  <LogoGrid>
-                    {active.skills.map((s, i) => (
-                      <LogoItem
-                        key={s.name}
-                        initial={{ opacity: 0, scale: 0.85 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.05 * i, type: 'spring', stiffness: 260, damping: 20 }}
-                      >
-                        <span className="logo">
-                          {s.logo ? (
-                            <img src={s.logo} alt="" width="26" height="26" loading="lazy" />
-                          ) : (
-                            <span className="mono" aria-hidden="true">
-                              {s.name.slice(0, 2)}
-                            </span>
-                          )}
-                        </span>
-                        {s.name}
-                      </LogoItem>
-                    ))}
-                  </LogoGrid>
-                </Detail>
-              </motion.div>
-            </AnimatePresence>
+                    <FocusBar>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <MonoLabel>Current Focus</MonoLabel>
+                        <MonoLabel>{group.focus}%</MonoLabel>
+                      </div>
+                      <Track>
+                        <motion.div
+                          style={{ height: '100%', borderRadius: 99, background: gradient.brand }}
+                          initial={{ width: 0 }}
+                          animate={{ width: isActive ? `${group.focus}%` : 0 }}
+                          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                        />
+                      </Track>
+                    </FocusBar>
+                    <Capabilities>
+                      {group.capabilities.map((c) => (
+                        <li key={c}>
+                          <Check size={16} aria-hidden="true" />
+                          {c}
+                        </li>
+                      ))}
+                    </Capabilities>
+                    <LogoGrid>
+                      {group.skills.map((s) => (
+                        <LogoItem key={s.name}>
+                          <span className="logo">
+                            {s.logo ? (
+                              <img src={s.logo} alt="" width="26" height="26" loading="lazy" />
+                            ) : (
+                              <span className="mono" aria-hidden="true">
+                                {s.name.slice(0, 2)}
+                              </span>
+                            )}
+                          </span>
+                          {s.name}
+                        </LogoItem>
+                      ))}
+                    </LogoGrid>
+                  </Detail>
+                </motion.div>
+              );
+            })}
           </div>
         </Layout>
       </Container>

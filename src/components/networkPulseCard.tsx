@@ -95,11 +95,6 @@ const Delta = styled.span<{ $up: boolean }>`
   color: ${({ $up }) => ($up ? color.success : color.danger)};
 `;
 
-const BigLabel = styled.p`
-  font-size: 13.5px;
-  color: ${color.text2};
-`;
-
 const Bars = styled.ol`
   display: grid;
   gap: 10px;
@@ -201,7 +196,7 @@ export function NetworkPulseCard() {
     <Shell ref={ref}>
       <Body>
         <Top>
-          <Tag>Monthly traffic</Tag>
+          <Tag>Monthly Traffic</Tag>
           <MonoLabel>Truehits · {LATEST_MONTH.monthLabel}</MonoLabel>
         </Top>
 
@@ -215,9 +210,6 @@ export function NetworkPulseCard() {
               </Delta>
             )}
           </BigRow>
-          <BigLabel>
-            pageviews in {LATEST_MONTH.monthLabel} across the {MONTHLY_BRAND_ENTRIES.length} Nation Group sites I lead
-          </BigLabel>
         </Big>
 
         <Bars aria-label={`Top sites by pageviews, ${LATEST_MONTH.monthLabel}`}>

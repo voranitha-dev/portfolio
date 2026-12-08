@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
-import { Check, Copy, FileDown, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileDown, Github, Mail, MapPin, Phone } from 'lucide-react';
+import { LinkedinIcon } from './linkedinIcon';
 import { useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 import { blobDrift, ButtonLink, Container, Eyebrow, LiveDot } from '../styles/primitives';
@@ -75,7 +76,9 @@ const Rows = styled.ul`
   align-content: center;
 `;
 
+/* The whole row is the link target (stretched ::after); the Copy button sits above it. */
 const Row = styled.li`
+  position: relative;
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) auto;
   gap: 12px;
@@ -84,6 +87,18 @@ const Row = styled.li`
   border-radius: ${radius.md};
   background: ${color.bg};
   border: 1px solid ${color.line};
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: ${color.accent};
+    background: ${color.bgElev};
+  }
+  &:hover a {
+    color: ${color.accent};
+  }
+  &:focus-within {
+    border-color: ${color.accent};
+  }
 
   > span:first-of-type {
     display: grid;
@@ -100,17 +115,37 @@ const Row = styled.li`
     font-size: 11px;
     color: ${color.text3};
   }
-  a,
-  p {
+  a {
     font-weight: 600;
     word-break: break-all;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    &:focus-visible {
+      outline: none;
+    }
   }
-  a:hover {
+`;
+
+const Go = styled.span`
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: ${color.text3};
+
+  li:hover & {
     color: ${color.accent};
   }
 `;
 
 const CopyButton = styled.button`
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -153,8 +188,8 @@ export function ContactSection() {
               <Eyebrow>07 · Contact</Eyebrow>
               <SectionHeading id="contactTitle" text="Hiring for Frontend AI or Full-Stack AI?" highlight="Let’s talk." size="lg" />
               <p style={{ color: 'var(--c-text-2)', fontSize: 17, maxWidth: '52ch' }}>
-                I’m happy to walk through these systems in a technical interview: the Next.js architecture, the LLM
-                workflows, and how they hold up under real traffic.
+                I’d love to walk through these systems in a technical interview—from scaling high-traffic Next.js
+                architecture and real-time voting to designing reliable LLM workflows.
               </p>
               <p style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontWeight: 600, fontSize: 14 }}>
                 <LiveDot /> {PROFILE.openTo}
@@ -164,7 +199,7 @@ export function ContactSection() {
                   <FileDown aria-hidden="true" /> Download Resume (PDF)
                 </ButtonLink>
                 <ButtonLink href={`mailto:${PROFILE.email}`} $variant="secondary">
-                  <Mail aria-hidden="true" /> Email me
+                  <Mail aria-hidden="true" /> Email
                 </ButtonLink>
               </Ctas>
             </div>
@@ -191,14 +226,14 @@ export function ContactSection() {
                 </CopyButton>
               </Row>
               <Row>
-                <span><Linkedin size={18} aria-hidden="true" /></span>
+                <span><LinkedinIcon size={18} /></span>
                 <div>
                   <small>LinkedIn</small>
                   <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
                     in/voranitha-changduong
                   </a>
                 </div>
-                <span />
+                <Go><ArrowUpRight size={18} aria-hidden="true" /></Go>
               </Row>
               <Row>
                 <span><Github size={18} aria-hidden="true" /></span>
@@ -208,15 +243,21 @@ export function ContactSection() {
                     github.com/voranitha-dev
                   </a>
                 </div>
-                <span />
+                <Go><ArrowUpRight size={18} aria-hidden="true" /></Go>
               </Row>
               <Row>
                 <span><MapPin size={18} aria-hidden="true" /></span>
                 <div>
                   <small>Location</small>
-                  <p>{PROFILE.location} · Greater Bangkok</p>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PROFILE.location)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {PROFILE.location} · Greater Bangkok
+                  </a>
                 </div>
-                <span />
+                <Go><ArrowUpRight size={18} aria-hidden="true" /></Go>
               </Row>
             </Rows>
           </Panel>

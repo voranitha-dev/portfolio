@@ -1,10 +1,9 @@
 import styled from '@emotion/styled';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, FolderOpen, Maximize2, Pause, Play, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from 'lucide-react';
 import { type PointerEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { GALLERY_PROJECTS, PROFILE } from '../data/portfolioData';
+import { GALLERY_PROJECTS } from '../data/portfolioData';
 import {
-  ButtonLink,
   Card,
   Chip,
   Container,
@@ -370,16 +369,6 @@ const LightboxStage = styled.div`
   }
 `;
 
-const DriveCard = styled(Card)`
-  margin-top: 28px;
-  padding: 20px 24px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-`;
-
 export function WorksGallery() {
   const [projectIdx, setProjectIdx] = useState(0);
   const [screenIdx, setScreenIdx] = useState(0);
@@ -464,11 +453,12 @@ export function WorksGallery() {
       <Container>
         <Reveal>
           <SectionHeader>
-            <Eyebrow>06 · Selected works</Eyebrow>
+            <Eyebrow>06 · Selected Works</Eyebrow>
             <SectionHeading id="worksTitle" text="Real screens from" highlight="systems I shipped" />
             <SectionLead>
               {GALLERY_PROJECTS.reduce((n, p) => n + p.screens.length, 0)} production screenshots across travel-tech and
-              enterprise HR. Hover to pause, use ← → to browse, click to view full size.
+              enterprise HR. Hover to pause the slideshow, browse with ← →, or click any screenshot to view it full
+              size.
             </SectionLead>
           </SectionHeader>
         </Reveal>
@@ -543,7 +533,7 @@ export function WorksGallery() {
                     <ChevronRight size={20} />
                   </NavArrow>
                   <ExpandButton type="button" onClick={() => setLightbox(true)}>
-                    <Maximize2 size={14} aria-hidden="true" /> Full size
+                    <Maximize2 size={14} aria-hidden="true" /> Full Size
                   </ExpandButton>
                 </Viewport>
               </Browser>
@@ -621,20 +611,6 @@ export function WorksGallery() {
           </Info>
         </Showcase>
 
-        <Reveal>
-          <DriveCard>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <FolderOpen size={26} color="var(--c-accent)" aria-hidden="true" />
-              <div>
-                <strong style={{ fontFamily: font.display }}>Full works archive</strong>
-                <p style={{ fontSize: 14, color: 'var(--c-text-2)' }}>More screens and project files in Google Drive.</p>
-              </div>
-            </div>
-            <ButtonLink href={PROFILE.archiveDriveUrl} target="_blank" rel="noopener noreferrer" $variant="secondary">
-              Open archive <ArrowUpRight aria-hidden="true" />
-            </ButtonLink>
-          </DriveCard>
-        </Reveal>
       </Container>
 
       <AnimatePresence>

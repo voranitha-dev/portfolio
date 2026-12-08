@@ -187,9 +187,9 @@ export const PROFILE: ProfileInfo = {
 };
 
 export const HERO_STATS = [
-  { value: 8, suffix: '+', label: 'Years building for the web', detail: '2017 → today' },
-  { value: 4, suffix: '+', label: 'Years leading frontend', detail: 'Promoted within 1 year' },
-  { value: 10, suffix: '+', label: 'High-traffic news sites', detail: 'Millions of page views / month' },
+  { value: 8, suffix: '+', label: 'Years Building for the Web', detail: '2017 → Today' },
+  { value: 4, suffix: '+', label: 'Years Leading Frontend', detail: 'Promoted Within 1 Year' },
+  { value: 10, suffix: '+', label: 'High-Traffic News Sites', detail: 'Millions of Page Views / Month' },
 ] as const;
 
 /* ------------------------------------------------------------------ */
@@ -199,14 +199,14 @@ export const HERO_STATS = [
 export const NATION_BRAND_PLATFORMS: NationBrandPlatform[] = [
   {
     id: 'bangkokbiznews',
-    name: 'Bangkok Biz News',
+    name: 'Bangkokbiznews',
     domain: 'bangkokbiznews.com',
     url: 'https://www.bangkokbiznews.com',
     themeColor: '#0600e7',
     logo: assetUrl('/assets/logos/brands/bangkokBizNews.webp'),
     brandCode: 'KT',
     branch: 'business',
-    role: 'Flagship business & economic news',
+    role: 'Flagship Business & Economic News',
     invertLogoOnDark: true,
   },
   {
@@ -217,17 +217,17 @@ export const NATION_BRAND_PLATFORMS: NationBrandPlatform[] = [
     themeColor: '#3B5BDB',
     logo: assetUrl('/assets/logos/brands/tNews.png'),
     branch: 'news-tv',
-    role: 'High-volume Thai digital news',
+    role: 'High-Volume Thai Digital News',
   },
   {
     id: 'komchadluek',
-    name: 'Kom Chad Luek',
+    name: 'Komchadluek',
     domain: 'komchadluek.net',
     url: 'https://www.komchadluek.net',
     themeColor: '#d70000',
     logo: assetUrl('/assets/logos/brands/komChadLuek.png'),
     branch: 'news-tv',
-    role: 'Mass-reach news & national awards',
+    role: 'Mass-Reach News & National Awards',
   },
   {
     id: 'thansettakij',
@@ -237,7 +237,7 @@ export const NATION_BRAND_PLATFORMS: NationBrandPlatform[] = [
     themeColor: '#ff8500',
     logo: assetUrl('/assets/logos/brands/thansettakij.png'),
     branch: 'business',
-    role: 'Business & investment daily',
+    role: 'Business & Investment Daily',
   },
   {
     id: 'nationthailand',
@@ -248,7 +248,7 @@ export const NATION_BRAND_PLATFORMS: NationBrandPlatform[] = [
     logo: assetUrl('/assets/logos/brands/nationThailand.png'),
     brandCode: 'NT',
     branch: 'business',
-    role: 'International English-language news',
+    role: 'International English-Language News',
     invertLogoOnDark: true,
   },
   {
@@ -259,7 +259,7 @@ export const NATION_BRAND_PLATFORMS: NationBrandPlatform[] = [
     themeColor: '#2929d9',
     logo: assetUrl('/assets/logos/brands/thaiNews.png'),
     branch: 'news-tv',
-    role: 'Breaking & regional news',
+    role: 'Breaking & Regional News',
   },
   {
     id: 'posttoday',
@@ -269,7 +269,7 @@ export const NATION_BRAND_PLATFORMS: NationBrandPlatform[] = [
     themeColor: '#ea212d',
     logo: assetUrl('/assets/logos/brands/postToday.png'),
     branch: 'business',
-    role: 'Business & urban lifestyle',
+    role: 'Business & Urban Lifestyle',
   },
   {
     id: 'nationtv',
@@ -279,7 +279,7 @@ export const NATION_BRAND_PLATFORMS: NationBrandPlatform[] = [
     themeColor: '#0929c9',
     logo: assetUrl('/assets/logos/brands/nationTv.png'),
     branch: 'news-tv',
-    role: 'Broadcast & live election coverage',
+    role: 'Broadcast & Live Election Coverage',
   },
   {
     id: 'springnews',
@@ -290,7 +290,7 @@ export const NATION_BRAND_PLATFORMS: NationBrandPlatform[] = [
     logo: assetUrl('/assets/logos/brands/springNews.png'),
     brandCode: 'SPN',
     branch: 'news-tv',
-    role: 'Digital-first news & sustainability',
+    role: 'Digital-First News & Sustainability',
     invertLogoOnDark: true,
   },
   {
@@ -301,7 +301,7 @@ export const NATION_BRAND_PLATFORMS: NationBrandPlatform[] = [
     themeColor: '#d81b2c',
     logo: assetUrl('/assets/logos/brands/thePeople.png'),
     branch: 'lifestyle',
-    role: 'Long-form editorial storytelling',
+    role: 'Long-Form Editorial Storytelling',
     invertLogoOnDark: true,
   },
   {
@@ -312,21 +312,21 @@ export const NATION_BRAND_PLATFORMS: NationBrandPlatform[] = [
     themeColor: '#65a30d',
     logo: assetUrl('/assets/logos/brands/khobsanam.png'),
     branch: 'lifestyle',
-    role: 'Sports media & live match coverage',
+    role: 'Sports Media & Live Match Coverage',
   },
 ];
 
 export const AWARDS_PLATFORMS: AwardsPlatform[] = [
   {
     id: 'awards-komchadluek',
-    name: 'Kom Chad Luek Awards',
+    name: 'Komchadluek Awards',
     domain: 'awards.komchadluek.net',
     url: 'https://awards.komchadluek.net',
     themeColor: '#d70000',
     alwaysOnline: true,
     yearsActive: 'Rebuilt every year',
     description:
-      'Real-time national voting built from scratch when I joined. Redis buffers live votes so millions of users can vote in each voting period.',
+      'Built a real-time national voting platform from scratch, leveraging Redis to buffer concurrent traffic and handle millions of votes per campaign.',
   },
   {
     id: 'awards-thepeople',
@@ -359,7 +359,7 @@ export const ELECTION_MICROSITES: ElectionMicrosite[] = [
     titleTh: 'เลือกตั้ง กทม. 2565',
     title: 'Bangkok Governor Election 2022',
     scope: 'Bangkok',
-    description: 'Election microsite with real-time results reporting through election night.',
+    description: 'Election microsite delivering real-time vote counts and live results throughout the election.',
   },
   {
     id: 'election-thailand-2023',
@@ -375,7 +375,7 @@ export const ELECTION_MICROSITES: ElectionMicrosite[] = [
     titleTh: 'เลือกตั้งประเทศไทย 2569',
     title: 'Thailand General Election 2026',
     scope: 'Nationwide',
-    description: 'National election microsite with real-time results reporting for election-night traffic peaks.',
+    description: 'National election microsite delivering real-time results during peak election-night traffic.',
   },
 ];
 
@@ -387,14 +387,13 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'high-traffic-news-platforms',
     category: 'high-traffic',
-    categoryLabel: 'High-traffic web',
+    categoryLabel: 'High-Traffic Web',
     period: '2021 – Present',
     organization: 'Nation Group',
-    logo: assetUrl('/assets/logos/companies/nationGroup.svg'),
     title: 'Keeping 10+ national news sites fast through election nights',
     oneLiner: 'Frontend architecture, performance and team leadership for a network with millions of monthly page views.',
     situation:
-      'Nation Group runs 10+ news websites (Bangkok Biz News, Thansettakij, The Nation, Kom Chad Luek, Spring News and more) with millions of monthly page views. Traffic spikes hard during national elections and live results reporting.',
+      'Nation Group runs 10+ news websites (Bangkokbiznews, Thansettakij, The Nation, Komchadluek, Spring News and more) with millions of monthly page views. Traffic spikes hard during national elections and live results reporting.',
     task:
       'As Lead Frontend Developer, I own frontend architecture, technical implementation and website performance across the network, and I lead the frontend team that ships it.',
     actions: [
@@ -409,8 +408,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Promoted from Senior to Lead Frontend Developer within my first year.',
     ],
     metrics: [
-      { value: '10+', label: 'news websites' },
-      { value: 'Millions', label: 'monthly page views' },
+      { value: '10+', label: 'News Websites' },
+      { value: 'Millions', label: 'Monthly Page Views' },
       { value: '<1 yr', label: 'Senior → Lead' },
     ],
     stack: ['React.js', 'Next.js', 'TypeScript', 'Cloudflare', 'Redis', 'Docker', 'Nginx', 'Huawei Cloud', 'GA4 / GTM'],
@@ -423,14 +422,13 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'morning-brief-ai',
     category: 'ai-data',
-    categoryLabel: 'AI · LLM workflow',
+    categoryLabel: 'AI · LLM Workflow',
     period: '2024 – Present',
     organization: 'Nation Group',
-    logo: assetUrl('/assets/logos/companies/nationGroup.svg'),
     title: 'Morning Brief AI: brand-styled SEO drafts from one LLM workflow',
     oneLiner: 'n8n + Gemini 2.5 Flash pipeline that turns editor-picked briefs into CMS-ready drafts for three newsrooms.',
     situation:
-      'Bangkok Biz News, The Nation and Spring News each have their own editorial voice and strict SEO HTML rules. Generic LLM output needed heavy rewriting before editors could use it.',
+      'Bangkokbiznews, The Nation and Spring News each have their own editorial voice and strict SEO HTML rules. Generic LLM output needed heavy rewriting before editors could use it.',
     task:
       'Build one production workflow that turns an editor-selected Morning Brief summary into a brand-correct, SEO-ready draft, with no duplicate runs and a clear cost trail.',
     actions: [
@@ -445,9 +443,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Cost per article is visible on every run, and editors stay in control: AI creates the draft, a human publishes.',
     ],
     metrics: [
-      { value: '3', label: 'newsrooms, one workflow' },
-      { value: '6', label: 'pipeline stages' },
-      { value: '≈$0.0005', label: 'logged cost per draft' },
+      { value: '3', label: 'Newsrooms, One Workflow' },
+      { value: '6', label: 'Pipeline Stages' },
+      { value: '≈$0.0005', label: 'Logged Cost per Draft' },
     ],
     stack: ['n8n', 'Gemini 2.5 Flash', 'LangChain', 'MongoDB', 'Redis', 'One CMS API'],
   },
@@ -457,7 +455,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     categoryLabel: 'Data · Personalization',
     period: '2024 – Present',
     organization: 'Nation Group',
-    logo: assetUrl('/assets/logos/companies/nationGroup.svg'),
     title: 'One reader identity across 10+ sites, with personalized news on LINE',
     oneLiner: 'Auth0 SSO, BigQuery and MongoDB feeding personalized recommendations through LINE Official Account.',
     situation:
@@ -476,24 +473,23 @@ export const CASE_STUDIES: CaseStudy[] = [
       'The pipeline is now the foundation for AI-ranked recommendations, which I am adding next.',
     ],
     metrics: [
-      { value: '10+', label: 'domains on one SSO' },
-      { value: '1', label: 'reader ID (nid)' },
-      { value: 'LINE OA', label: 'delivery channel' },
+      { value: '10+', label: 'Domains on One SSO' },
+      { value: '1', label: 'Reader ID (nid)' },
+      { value: 'LINE OA', label: 'Delivery Channel' },
     ],
     stack: ['Auth0', 'Google BigQuery', 'MongoDB', 'Power BI', 'Node.js', 'LINE OA Webhooks', 'GA4 / GTM'],
     previewImage: assetUrl('/assets/proof/powerBiReport.png'),
     links: [
-      { label: 'Personalization architecture', url: 'https://claude.ai/artifact/FHVwyb4TtyCgUDKCAzRf7o' },
-      { label: 'LINE OA display flow', url: 'https://claude.ai/artifact/12v92obPPpLH8TxzEujERu' },
+      { label: 'Personalization Architecture', url: 'https://claude.ai/artifact/FHVwyb4TtyCgUDKCAzRf7o' },
+      { label: 'LINE OA Display Flow', url: 'https://claude.ai/artifact/12v92obPPpLH8TxzEujERu' },
     ],
   },
   {
     id: 'realtime-voting-flutter',
     category: 'high-traffic',
-    categoryLabel: 'Real-time · Mobile',
+    categoryLabel: 'Real-Time · Mobile',
     period: '2021 – Present',
     organization: 'Nation Group',
-    logo: assetUrl('/assets/logos/companies/nationGroup.svg'),
     title: 'Real-time voting for millions, plus two Flutter apps with payments',
     oneLiner: 'Annual national awards voting that holds up under burst traffic, and mobile commerce with Omise.',
     situation:
@@ -512,9 +508,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Two production Flutter apps shipped with working in-app payments.',
     ],
     metrics: [
-      { value: '3', label: 'awards platforms' },
-      { value: 'Millions', label: 'voters per period' },
-      { value: '2', label: 'Flutter apps shipped' },
+      { value: '3', label: 'Awards Platforms' },
+      { value: 'Millions', label: 'Voters per Period' },
+      { value: '2', label: 'Flutter Apps Shipped' },
     ],
     stack: ['Next.js', 'React.js', 'Redis', 'Node.js', 'Cloudflare', 'Flutter', 'Omise'],
     links: [
@@ -525,10 +521,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'enterprise-hr-suite',
     category: 'travel-enterprise',
-    categoryLabel: 'Enterprise full-stack',
+    categoryLabel: 'Enterprise Full-Stack',
     period: 'Sep 2019 – May 2021',
     organization: 'Dplus Intertrade',
-    logo: assetUrl('/assets/logos/companies/dplus.png'),
     title: 'Replacing manual HR paperwork with three connected web systems',
     oneLiner: 'HR-PMS, a job application portal and time attendance with approval workflows.',
     situation:
@@ -546,8 +541,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Three systems share one set of templates, so new modules ship faster.',
     ],
     metrics: [
-      { value: '3', label: 'HR systems shipped' },
-      { value: '11', label: 'screens in the gallery' },
+      { value: '3', label: 'HR Systems Shipped' },
+      { value: '11', label: 'Screens in the Gallery' },
     ],
     stack: ['React.js', 'JavaScript (ES6+)', 'Microsoft SQL Server', 'Stored Procedures', 'Figma'],
     previewImage: assetUrl('/assets/portfolio/time/dashboard.png'),
@@ -555,7 +550,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'travel-booking',
     category: 'travel-enterprise',
-    categoryLabel: 'Travel-tech',
+    categoryLabel: 'Travel-Tech',
     period: 'Apr 2019 – Aug 2019',
     organization: 'TravisGo',
     logo: assetUrl('/assets/logos/companies/travisGo.png'),
@@ -573,8 +568,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Gave me hands-on travel-booking domain experience: itineraries, settlements and refunds.',
     ],
     metrics: [
-      { value: '3', label: 'travel verticals' },
-      { value: '6', label: 'screens in the gallery' },
+      { value: '3', label: 'Travel Verticals' },
+      { value: '6', label: 'Screens in the Gallery' },
     ],
     stack: ['React.js', 'Redux', 'Bootstrap', 'JavaScript (ES6+)', 'Node.js'],
     previewImage: assetUrl('/assets/portfolio/travisGo/dashboard.png'),
@@ -607,12 +602,12 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     stack: ['React.js', 'Redux', 'Bootstrap', 'Node.js'],
     liveUrl: 'https://tvg.poysoft.com',
     screens: [
-      screen('/assets/portfolio/travisGo/dashboard.png', 1600, 751, 'Operations dashboard', 'Sales, profit and payment summary across all travel products.'),
-      screen('/assets/portfolio/travisGo/booking1.png', 1600, 757, 'Booking management', 'Filterable reservation list with status tracking and operator actions.'),
-      screen('/assets/portfolio/travisGo/booking2.png', 1600, 710, 'Booking detail', 'Fare summary, supplier confirmation and passenger records.'),
-      screen('/assets/portfolio/travisGo/payment.png', 1600, 614, 'Payment tracking', 'Payment verification and settlement status per booking.'),
-      screen('/assets/portfolio/travisGo/accounting.png', 1600, 753, 'Accounting ledger', 'Commission and reconciliation view for the finance team.'),
-      screen('/assets/portfolio/travisGo/refund.png', 1600, 748, 'Refund workflow', 'Cancellation and refund review flow for customer support.'),
+      screen('/assets/portfolio/travisGo/dashboard.png', 1600, 751, 'Operations Dashboard', 'Sales, profit and payment summary across all travel products.'),
+      screen('/assets/portfolio/travisGo/booking1.png', 1600, 757, 'Booking Management', 'Filterable reservation list with status tracking and operator actions.'),
+      screen('/assets/portfolio/travisGo/booking2.png', 1600, 710, 'Booking Detail', 'Fare summary, supplier confirmation and passenger records.'),
+      screen('/assets/portfolio/travisGo/payment.png', 1600, 614, 'Payment Tracking', 'Payment verification and settlement status per booking.'),
+      screen('/assets/portfolio/travisGo/accounting.png', 1600, 753, 'Accounting Ledger', 'Commission and reconciliation view for the finance team.'),
+      screen('/assets/portfolio/travisGo/refund.png', 1600, 748, 'Refund Workflow', 'Cancellation and refund review flow for customer support.'),
     ],
   },
   {
@@ -627,10 +622,10 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     outcome: 'Approvals moved from paper to a multi-step online workflow.',
     stack: ['React.js', 'MS SQL Server', 'Stored Procedures', 'Figma'],
     screens: [
-      screen('/assets/portfolio/time/dashboard.png', 1576, 889, 'Attendance dashboard', 'Shift logs, OT requests, leave approvals and daily summaries.'),
-      screen('/assets/portfolio/time/calendar.png', 1600, 892, 'Shift & holiday calendar', 'Monthly schedule with holidays, shifts and attendance checks.'),
-      screen('/assets/portfolio/time/requestAdmin.png', 1591, 800, 'Approval queue', 'Admin queue for overtime, time adjustments and leave.'),
-      screen('/assets/portfolio/time/cutoff.png', 1595, 889, 'Payroll cutoff', 'Period cutoff checks with Prosoft time-import validation.'),
+      screen('/assets/portfolio/time/dashboard.png', 1576, 889, 'Attendance Dashboard', 'Shift logs, OT requests, leave approvals and daily summaries.'),
+      screen('/assets/portfolio/time/calendar.png', 1600, 892, 'Shift & Holiday Calendar', 'Monthly schedule with holidays, shifts and attendance checks.'),
+      screen('/assets/portfolio/time/requestAdmin.png', 1591, 800, 'Approval Queue', 'Admin queue for overtime, time adjustments and leave.'),
+      screen('/assets/portfolio/time/cutoff.png', 1595, 889, 'Payroll Cutoff', 'Period cutoff checks with Prosoft time-import validation.'),
     ],
   },
   {
@@ -645,10 +640,10 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     outcome: 'Recruiting moved online end-to-end, from application to reporting.',
     stack: ['React.js', 'MS SQL Server', 'Figma'],
     screens: [
-      screen('/assets/portfolio/jobOnline/jobPortal.png', 1600, 878, '6-step application', 'Personal details, life map, DISC test and timed logic assessment.'),
-      screen('/assets/portfolio/jobOnline/admin.png', 1597, 858, 'Recruiter console', 'Screen applicants, manage openings and track hiring stages.'),
-      screen('/assets/portfolio/jobOnline/profile.png', 1596, 885, 'Candidate profile', 'Education, work history and attachments in one view.'),
-      screen('/assets/portfolio/jobOnline/report.png', 1592, 850, 'Hiring reports', 'Recruitment reporting backed by SQL Server stored procedures.'),
+      screen('/assets/portfolio/jobOnline/jobPortal.png', 1600, 878, '6-Step Application', 'Personal details, life map, DISC test and timed logic assessment.'),
+      screen('/assets/portfolio/jobOnline/admin.png', 1597, 858, 'Recruiter Console', 'Screen applicants, manage openings and track hiring stages.'),
+      screen('/assets/portfolio/jobOnline/profile.png', 1596, 885, 'Candidate Profile', 'Education, work history and attachments in one view.'),
+      screen('/assets/portfolio/jobOnline/report.png', 1592, 850, 'Hiring Reports', 'Recruitment reporting backed by SQL Server stored procedures.'),
     ],
   },
   {
@@ -663,9 +658,9 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     outcome: 'Reduced manual administrative work for HR operations.',
     stack: ['React.js', 'MS SQL Server', 'Approval workflows'],
     screens: [
-      screen('/assets/portfolio/hrPms/hrPms1.png', 1600, 737, 'Employee & performance', 'Personnel and performance overview built from modular templates.'),
-      screen('/assets/portfolio/hrPms/hrPms2.png', 1600, 666, 'Evaluation workflow', 'Structured evaluation steps for managers and HR.'),
-      screen('/assets/portfolio/hrPms/hrPms3.png', 1600, 729, 'Directory & records', 'Employee records and departmental workflows.'),
+      screen('/assets/portfolio/hrPms/hrPms1.png', 1600, 737, 'Employee & Performance', 'Personnel and performance overview built from modular templates.'),
+      screen('/assets/portfolio/hrPms/hrPms2.png', 1600, 666, 'Evaluation Workflow', 'Structured evaluation steps for managers and HR.'),
+      screen('/assets/portfolio/hrPms/hrPms3.png', 1600, 729, 'Directory & Records', 'Employee records and departmental workflows.'),
     ],
   },
 ];
@@ -688,31 +683,31 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     stack: ['React.js', 'Next.js', 'TypeScript', 'Node.js', 'Flutter', 'Redis', 'MongoDB', 'BigQuery', 'Auth0', 'Cloudflare', 'Huawei Cloud', 'LLM / n8n'],
     highlights: [
       {
-        title: 'High-traffic platform architecture',
+        title: 'High-Traffic Platform Architecture',
         description:
           'Lead frontend development and performance for 10+ news websites, including bangkokbiznews.com, thansettakij.com, nationtv.tv, nationthailand.com, posttoday.com, komchadluek.net, springnews.co.th and thepeople.co. Millions of monthly page views, including national election nights and real-time results.',
       },
       {
-        title: 'High-traffic voting systems',
+        title: 'High-Traffic Voting Systems',
         description:
           'Built real-time voting systems that support millions of users during each voting period for annual national awards, including awards.komchadluek.net.',
       },
       {
-        title: 'User personalization & AI integration',
+        title: 'User Personalization & AI Integration',
         description:
           'Built an end-to-end personalization system with Auth0 SSO, Google BigQuery and MongoDB that delivers personalized news through LINE Official Account webhooks. Now adding AI capabilities to it.',
       },
       {
-        title: 'Mobile apps',
+        title: 'Mobile Apps',
         description: 'Contributed to the NationHouse and BizElite Flutter apps, including in-app payment integration with Omise.',
       },
       {
-        title: 'Cloud infrastructure & DevOps',
+        title: 'Cloud Infrastructure & DevOps',
         description:
           'Contributed to server migrations and legacy decommissioning on Huawei Cloud, including Cloudflare Tunnels and Redis caching for stability and performance.',
       },
       {
-        title: 'Engineering leadership & mentorship',
+        title: 'Engineering Leadership & Mentorship',
         description:
           'Mentor frontend developers, set architecture standards and code review practices, and help team members own recurring, high-priority projects.',
       },
@@ -733,16 +728,16 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     stack: ['React.js', 'MS SQL Server', 'Stored Procedures', 'Figma'],
     highlights: [
       {
-        title: 'Enterprise HR systems',
+        title: 'Enterprise HR Systems',
         description:
           'Designed and built cross-platform views and web templates in React.js for HR-PMS, a Job Application Portal and Time Attendance with approval workflows.',
       },
       {
-        title: 'Full-stack & database performance',
+        title: 'Full-Stack & Database Performance',
         description: 'Built full-stack features and optimized database performance with complex Microsoft SQL Server stored procedures.',
       },
       {
-        title: 'HR workflow automation',
+        title: 'HR Workflow Automation',
         description:
           'Built internal automation modules that significantly reduced manual admin work for HR, working closely on UX / UI flows in Figma.',
       },
@@ -760,12 +755,12 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     stack: ['React.js', 'Redux', 'Bootstrap', 'JavaScript', 'Node.js'],
     highlights: [
       {
-        title: 'Travel back-office UI',
+        title: 'Travel Back-Office UI',
         description:
           'Built reusable UI components and frontend structures with React, Redux and Bootstrap for back-office systems serving boats, hotels and flights.',
       },
       {
-        title: 'Responsive interfaces',
+        title: 'Responsive Interfaces',
         description: 'Developed responsive, cross-browser interfaces with JavaScript, HTML5, CSS3 and Node.js.',
       },
     ],
@@ -781,7 +776,7 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     stack: ['React.js', 'JavaScript', 'HTML5 / CSS3'],
     highlights: [
       {
-        title: 'Department of Disease Control complaint system',
+        title: 'Department of Disease Control Complaint System',
         description:
           'Started as a 4-month intern, then joined full-time. Built responsive React.js pages and a complaint management system for the Department of Disease Control (Ministry of Public Health). The project was selected for the 2018 Outstanding Cooperative Education Competition (Science & Technology).',
       },
@@ -817,9 +812,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Redux', logo: logo('redux.svg') },
       { name: 'Ant Design', logo: logo('antDesign.svg') },
       { name: 'Material UI', logo: logo('mui.svg') },
+      { name: 'Emotion', logo: logo('emotion.png') },
+      { name: 'styled-components', logo: logo('styledComponents.svg') },
       { name: 'Bootstrap', logo: logo('bootstrap.svg') },
       { name: 'Figma', logo: logo('figma.svg') },
-      { name: 'HTML5 / CSS3 / SCSS' },
+      { name: 'HTML5', logo: logo('html5.svg') },
+      { name: 'CSS3', logo: logo('css3.svg') },
+      { name: 'SCSS', logo: logo('sass.svg') },
     ],
   },
   {
@@ -827,7 +826,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'AI & Data Engineering',
     shortTitle: 'AI & Data',
     description: 'LLM integrations, multi-agent workflows and personalization pipelines.',
-    focus: 80,
+    focus: 65,
     capabilities: [
       'Multi-agent AI workflows with LangGraph',
       'LLM API integration: Gemini and Qwen 2.5-3B',
@@ -841,7 +840,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Python', logo: logo('python.svg') },
       { name: 'Google BigQuery', logo: logo('googleBigQuery.svg') },
       { name: 'Power BI', logo: logo('powerBi.svg') },
-      { name: 'Qwen 2.5-3B' },
+      { name: 'Qwen 2.5-3B', logo: logo('qwen.svg') },
     ],
   },
   {
@@ -904,9 +903,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       { name: 'Google Search Console', logo: logo('googleSearchConsole.svg') },
       { name: 'Google Analytics 4', logo: logo('googleAnalytics.svg') },
-      { name: 'Google Tag Manager' },
-      { name: 'Core Web Vitals' },
-      { name: 'Looker Studio' },
+      { name: 'Google Tag Manager', logo: logo('googleTagManager.svg') },
+      { name: 'Core Web Vitals', logo: logo('pageSpeedInsights.svg') },
+      { name: 'Looker Studio', logo: logo('lookerStudio.svg') },
     ],
   },
 ];

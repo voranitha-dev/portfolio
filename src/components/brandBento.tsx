@@ -3,18 +3,16 @@ import { motion, useInView } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { useMemo, useRef } from 'react';
 import { NATION_BRAND_PLATFORMS, type NationBrandPlatform } from '../data/portfolioData';
-import { NETWORK_DAILY, TRUEHITS, TRUEHITS_RANKING_URL } from '../data/truehits';
-import { useCountUp } from '../hooks/useCountUp';
-import { assetUrl } from '../utils/assetUrl';
-import { formatCompact, formatIsoDate } from '../utils/format';
+import { TRUEHITS } from '../data/truehits';
+import { formatCompact } from '../utils/format';
 import { invertLogoOnDark, noTransient } from '../styles/primitives';
 import { color, font, mq, radius } from '../styles/theme';
 
 /*
  * Bento grid of the Nation Group brands.
- * Desktop (4 columns): an inverted "hub" tile (2×2), the largest brand as a wide tile,
- * then one tile per brand. Brand colour only appears where it refers to that brand:
- * the share bar, each sparkline and the hover glow.
+ * Desktop (4 columns): the largest brand as a wide tile, then one tile per brand
+ * (12 cells, so every breakpoint fills complete rows). Brand colour only appears
+ * where it refers to that brand: each sparkline and the hover glow.
  */
 
 const BRANDS = NATION_BRAND_PLATFORMS; // ordered by traffic, largest first
@@ -39,142 +37,6 @@ const Grid = styled.ul`
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: minmax(196px, auto);
     gap: 14px;
-  }
-`;
-
-const HubCell = styled(motion.li)`
-  grid-column: 1 / -1;
-
-  ${mq.lg} {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-`;
-
-const Hub = styled.div`
-  position: relative;
-  height: 100%;
-  display: grid;
-  align-content: space-between;
-  gap: 28px;
-  padding: 26px;
-  border-radius: ${radius.xl};
-  color: ${color.bg};
-  background: ${color.text};
-  overflow: hidden;
-  isolation: isolate;
-
-  /* faint dot texture */
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: radial-gradient(color-mix(in srgb, var(--c-bg) 22%, transparent) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: linear-gradient(160deg, #000 10%, transparent 70%);
-  }
-
-  ${mq.lg} {
-    padding: 32px;
-  }
-`;
-
-const HubTop = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  img {
-    height: 34px;
-    width: auto;
-    padding: 7px 11px;
-    border-radius: 10px;
-    background: #fff;
-  }
-  span {
-    font-family: ${font.mono};
-    font-size: 11.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0.6;
-  }
-`;
-
-const HubTitle = styled.p`
-  font-family: ${font.display};
-  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  max-width: 18ch;
-
-  em {
-    font-style: normal;
-    opacity: 0.55;
-  }
-`;
-
-const ShareBlock = styled.div`
-  display: grid;
-  gap: 10px;
-`;
-
-const ShareLabel = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 10px;
-  white-space: nowrap;
-  font-family: ${font.mono};
-  font-size: 11.5px;
-  opacity: 0.65;
-
-  a:hover {
-    text-decoration: underline;
-  }
-`;
-
-const ShareBar = styled.div`
-  display: flex;
-  gap: 3px;
-  height: 14px;
-`;
-
-const ShareSegment = styled(motion.span)`
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  transform-origin: left center;
-`;
-
-const HubStats = styled.dl`
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0;
-  padding-top: 18px;
-  border-top: 1px solid color-mix(in srgb, var(--c-bg) 18%, transparent);
-
-  div {
-    display: grid;
-    gap: 2px;
-  }
-  dt {
-    order: 2;
-    font-size: 12.5px;
-    line-height: 1.35;
-    opacity: 0.65;
-  }
-  dd {
-    order: 1;
-    margin: 0;
-    font-family: ${font.display};
-    font-size: clamp(24px, 2.2vw, 32px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
   }
 `;
 
@@ -254,16 +116,8 @@ const TileTop = styled.div`
 `;
 
 const TileName = styled.div`
-  align-self: end;
+  margin-top: -4px;
 
-  strong {
-    display: block;
-    font-family: ${font.display};
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
-  }
   small {
     font-family: ${font.mono};
     font-size: 11px;
@@ -357,73 +211,14 @@ function Sparkline({ brand, start, delay }: { brand: NationBrandPlatform; start:
   );
 }
 
-function HubStat({ value, label, start, compact }: { value: number; label: string; start: boolean; compact?: boolean }) {
-  const current = useCountUp(value, start, 1400);
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd>{compact ? formatCompact(current) : Math.round(current)}</dd>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 
 export function BrandBento() {
   const ref = useRef<HTMLUListElement | null>(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
 
-  const shares = useMemo(() => {
-    const total = BRANDS.reduce((sum, b) => sum + (dailyOf(b.id)?.dailyUipAll ?? 0), 0) || 1;
-    return BRANDS.map((brand) => ({ brand, share: (dailyOf(brand.id)?.dailyUipAll ?? 0) / total }));
-  }, []);
-
   return (
     <Grid ref={ref} aria-label={`Nation Group: ${BRANDS.length} news brands`}>
-      <HubCell
-        initial={{ opacity: 0, y: 24 }}
-        animate={inView ? { opacity: 1, y: 0 } : undefined}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Hub>
-          <HubTop>
-            <img src={assetUrl('/assets/logos/companies/nationGroup.svg')} alt="Nation Group" />
-            <span>Digital network</span>
-          </HubTop>
-
-          <HubTitle>
-            {BRANDS.length} news brands, <em>one shared frontend.</em>
-          </HubTitle>
-
-          <ShareBlock>
-            <ShareLabel>
-              <span>Share of network traffic</span>
-              <a href={TRUEHITS_RANKING_URL} target="_blank" rel="noopener noreferrer">
-                Truehits · {formatIsoDate(NETWORK_DAILY.date)}
-              </a>
-            </ShareLabel>
-            <ShareBar role="img" aria-label="Share of daily unique IPs by brand">
-              {shares.map(({ brand, share }, i) => (
-                <ShareSegment
-                  key={brand.id}
-                  title={`${brand.name}: ${(share * 100).toFixed(1)}%`}
-                  style={{ flexGrow: Math.max(share, 0.012), flexBasis: 0, background: brand.themeColor }}
-                  initial={{ scaleX: 0 }}
-                  animate={inView ? { scaleX: 1 } : undefined}
-                  transition={{ duration: 0.6, delay: 0.3 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                />
-              ))}
-            </ShareBar>
-          </ShareBlock>
-
-          <HubStats>
-            <HubStat value={NETWORK_DAILY.totalUip} label="daily unique IPs" start={inView} compact />
-            <HubStat value={NETWORK_DAILY.top20Count} label="in Thailand’s top 20" start={inView} />
-            <HubStat value={NETWORK_DAILY.top50Count} label="in Thailand’s top 50" start={inView} />
-          </HubStats>
-        </Hub>
-      </HubCell>
-
       {BRANDS.map((brand, i) => {
         const daily = dailyOf(brand.id);
         return (
@@ -438,18 +233,14 @@ export function BrandBento() {
               <TileTop>
                 <img
                   src={brand.logo}
-                  alt=""
+                  alt={brand.name}
                   height="40"
                   loading="lazy"
                   className={brand.invertLogoOnDark ? 'invertOnDark' : undefined}
                 />
                 <ArrowUpRight size={18} aria-hidden="true" />
               </TileTop>
-              <TileName>
-                <strong>{brand.name}</strong>
-                <small>{brand.domain}</small>
-              </TileName>
-              <div style={{ display: 'grid', gap: 10 }}>
+              <div style={{ display: 'grid', gap: 10, alignSelf: 'end' }}>
                 <Sparkline brand={brand} start={inView} delay={0.5 + i * 0.06} />
                 {daily && (
                   <TileFoot>
@@ -460,6 +251,9 @@ export function BrandBento() {
                   </TileFoot>
                 )}
               </div>
+              <TileName>
+                <small>{brand.domain}</small>
+              </TileName>
             </Tile>
           </Cell>
         );

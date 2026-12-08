@@ -87,10 +87,11 @@ const RoleCard = styled(Card)`
   }
 `;
 
+/* Text on the left, company logo(s) pinned to the top-right corner at every width. */
 const RoleHead = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: 14px;
 
   h3 {
@@ -114,6 +115,8 @@ const Company = styled.a`
 
 const Logos = styled.div`
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
   align-items: center;
 
@@ -125,7 +128,6 @@ const Logos = styled.div`
     padding: 6px 9px;
     border-radius: 10px;
     background: #fff;
-    border: 1px solid ${color.line};
   }
 `;
 
@@ -188,6 +190,7 @@ const Extras = styled.div`
 `;
 
 const ExtraCard = styled(Card)`
+  height: 100%;
   padding: 24px;
   display: grid;
   gap: 16px;
@@ -202,8 +205,10 @@ const ExtraCard = styled(Card)`
   }
 `;
 
+/* Rows share the card height equally, so the card matches the Education card beside it. */
 const CertList = styled.ul`
   display: grid;
+  grid-auto-rows: 1fr;
   gap: 10px;
 `;
 
@@ -352,8 +357,8 @@ export function ExperienceSection() {
             <Eyebrow>04 · Experience</Eyebrow>
             <SectionHeading id="experienceTitle" text="From intern to Lead Frontend Developer" highlight="in 8+ years" />
             <SectionLead>
-              Four companies, one direction: bigger traffic, more ownership, and now AI. Current role:{' '}
-              <b>{NATION_TENURE}</b> at Nation Group.
+              Four companies, one trajectory: bigger scale, deeper ownership, and now AI—including 5+ years leading
+              frontend architecture at Nation Group.
             </SectionLead>
           </SectionHeader>
         </Reveal>
@@ -429,8 +434,8 @@ export function ExperienceSection() {
         </Timeline>
 
         <Extras>
-          <Reveal>
-            <ExtraCard>
+          <Reveal style={{ height: '100%' }}>
+            <ExtraCard style={{ gridTemplateRows: 'auto 1fr' }}>
               <h3>
                 <BadgeCheck size={20} color="var(--c-accent)" aria-hidden="true" /> Certifications
               </h3>
@@ -456,8 +461,8 @@ export function ExperienceSection() {
               </CertList>
             </ExtraCard>
           </Reveal>
-          <Reveal delay={0.1}>
-            <ExtraCard style={{ height: '100%' }}>
+          <Reveal delay={0.1} style={{ height: '100%' }}>
+            <ExtraCard>
               <h3>
                 <GraduationCap size={21} color="var(--c-violet)" aria-hidden="true" /> Education
               </h3>
@@ -478,7 +483,7 @@ export function ExperienceSection() {
                     loading="lazy"
                   />
                   <span>
-                    <Maximize2 size={13} aria-hidden="true" /> View certificate
+                    <Maximize2 size={13} aria-hidden="true" /> View Certificate
                   </span>
                 </CertThumb>
                 <figcaption>

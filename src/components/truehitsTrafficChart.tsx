@@ -18,9 +18,9 @@ type ChartView = 'bars' | 'trend';
 type Metric = 'pageviews' | 'uip' | 'sessions';
 
 const METRICS: { id: Metric; label: string; long: string }[] = [
-  { id: 'pageviews', label: 'Pageviews', long: 'Monthly pageviews (est.)' },
-  { id: 'uip', label: 'Unique IPs', long: 'Avg. daily unique IPs' },
-  { id: 'sessions', label: 'Sessions', long: 'Avg. daily sessions' },
+  { id: 'pageviews', label: 'Pageviews', long: 'Monthly Pageviews (Est.)' },
+  { id: 'uip', label: 'Unique IPs', long: 'Avg. Daily Unique IPs' },
+  { id: 'sessions', label: 'Sessions', long: 'Avg. Daily Sessions' },
 ];
 
 const TREND_BRAND_IDS = ['bangkokbiznews', 'tnews', 'komchadluek', 'thansettakij', 'nationthailand'];
@@ -86,14 +86,18 @@ const Tile = styled.div`
   }
 `;
 
+/* Same size and weight as the other summary numbers, coloured by direction. */
 const Delta = styled.span<{ $up: boolean }>`
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  font-family: ${font.mono};
-  font-size: 12px;
-  font-weight: 600;
+  gap: 4px;
   color: ${({ $up }) => ($up ? color.success : color.danger)};
+
+  svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2.75;
+  }
 `;
 
 const MonthRail = styled.div`
@@ -228,12 +232,6 @@ const BarLabels = styled.div`
 const BarLabel = styled.span`
   display: grid;
   justify-items: center;
-  gap: 6px;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: ${color.text2};
 
   img {
     width: 26px;
@@ -305,16 +303,6 @@ const Tooltip = styled(motion.div)`
     font-style: normal;
     font-family: ${font.mono};
     font-variant-numeric: tabular-nums;
-  }
-`;
-
-const Footnote = styled.p`
-  font-size: 12.5px;
-  color: ${color.text3};
-
-  a {
-    color: ${color.accent};
-    font-weight: 600;
   }
 `;
 
@@ -408,7 +396,7 @@ export function TruehitsTrafficChart() {
             {(['bars', 'trend'] as ChartView[]).map((v) => (
               <SegmentedButton key={v} role="tab" aria-selected={view === v} $active={view === v} onClick={() => setView(v)}>
                 {view === v && <motion.span layoutId="chartViewPill" css={segmentedPill} />}
-                {v === 'bars' ? 'Monthly ranking' : `${months.length}-month trend`}
+                {v === 'bars' ? 'Monthly Ranking' : `${months.length}-Month Trend`}
               </SegmentedButton>
             ))}
           </SegmentedGroup>
@@ -430,23 +418,24 @@ export function TruehitsTrafficChart() {
           <MonoLabel>{metricMeta.long}</MonoLabel>
         </Tile>
         <Tile>
-          <MonoLabel>vs. previous month</MonoLabel>
+          <MonoLabel>MoM Change</MonoLabel>
           <strong>
             {prevMonth ? (
               <Delta $up={delta >= 0}>
-                {delta >= 0 ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
+                {delta >= 0 ? <ArrowUpRight aria-hidden="true" /> : <ArrowDownRight aria-hidden="true" />}
+                {delta >= 0 ? '+' : '−'}
                 {Math.abs(delta).toFixed(1)}%
               </Delta>
             ) : (
               '—'
             )}
           </strong>
-          <MonoLabel>{prevMonth ? `from ${prevMonth.shortLabel}` : 'first month in range'}</MonoLabel>
+          <MonoLabel>{prevMonth ? `from ${formatCompact(prevTotal)} in ${prevMonth.shortLabel}` : 'first month in range'}</MonoLabel>
         </Tile>
         <Tile>
-          <MonoLabel>In Thailand top 25</MonoLabel>
+          <MonoLabel>In Thailand Top 25</MonoLabel>
           <strong>{top25} sites</strong>
-          <MonoLabel>Truehits monthly rank</MonoLabel>
+          <MonoLabel>Truehits Monthly Rank</MonoLabel>
         </Tile>
       </Summary>
 
@@ -472,7 +461,7 @@ export function TruehitsTrafficChart() {
               </MonthRail>
               <PlayButton type="button" onClick={startPlayback} aria-pressed={playing}>
                 {playing ? <Pause /> : <Play />}
-                {playing ? 'Pause' : 'Play months'}
+                {playing ? 'Pause' : 'Play Months'}
               </PlayButton>
             </ToolbarGroup>
 
@@ -506,8 +495,7 @@ export function TruehitsTrafficChart() {
               <BarLabels aria-hidden="true">
                 {ranked.map(({ brand }) => (
                   <BarLabel key={brand.id}>
-                    <img src={brand.logo} alt="" width="26" height="26" loading="lazy" />
-                    {brand.name}
+                    <img src={brand.logo} alt="" title={brand.name} width="26" height="26" loading="lazy" />
                   </BarLabel>
                 ))}
               </BarLabels>
@@ -627,15 +615,6 @@ export function TruehitsTrafficChart() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <Footnote>
-        Source:{' '}
-        <a href={month.sourceUrl} target="_blank" rel="noopener noreferrer">
-          Truehits.net monthly ranking
-        </a>
-        . Monthly pageviews = average daily pageviews × days in month. Data refreshes automatically on every scheduled
-        deploy.
-      </Footnote>
     </Panel>
   );
 }
